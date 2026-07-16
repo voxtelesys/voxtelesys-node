@@ -735,6 +735,10 @@ export interface FlowAttributes {
   resume?: boolean
 }
 
+export interface RouteProfileAttributes {
+  history?: History
+}
+
 export interface GatherAttributes {
   action?: string
   actionOnEmptyResult?: boolean
