@@ -231,6 +231,18 @@ export class Dial extends VoxXML {
   public number(number?: string | number): DialNumber {
     return new DialNumber(this.addChild('Number', number as string))
   }
+
+  /**
+   * Adds a "RouteProfile" noun to the "Dial" element for internal routing.
+   * A RouteProfile is mutually exclusive with "Number" nouns.
+   *
+   * @param attributes attributes for "RouteProfile"
+   * @param guid the GUID of the route profile
+   * @returns the "RouteProfile" element
+   */
+  public routeProfile(attributes?: Attributes.RouteProfileAttributes, guid?: string): RouteProfile {
+    return new RouteProfile(this.addChild('RouteProfile', attributes as object, guid))
+  }
 }
 
 /**
@@ -313,6 +325,7 @@ export class Unset extends VoxXML {}
 
 // NOUNS
 export class DialNumber extends VoxXML {}
+export class RouteProfile extends VoxXML {}
 
 export class Parameter extends VoxXML {}
 export class Prompt extends VoxXML {

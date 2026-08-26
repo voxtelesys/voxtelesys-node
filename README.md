@@ -10,10 +10,7 @@ The Voxtelesys Node library provides the ability for Node.js applications to dir
 
 ## Supported Node.js Versions
 
-This project will work with the following Node.js versions:
-
-- Node.js 18
-- Node.js 20
+This project will work with Node.js version 18 and above.
 
 ## Installation
 
