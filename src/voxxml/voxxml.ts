@@ -23,8 +23,14 @@ export class VoxXML {
       // If the text includes tags, parse as XML
       const hasTags = /<[^>]+>/.test(text)
       if (hasTags) {
-        const xmlFragment = fragment(text)
-        node.import(xmlFragment)
+        /*
+          Wrap the text in a root element so xmlbuilder2 parses it as XML
+          even when it starts with plain text, then import the wrapper's children.
+        */
+        const wrapper = fragment(`<wrapper>${text}</wrapper>`).first()
+        wrapper.each((child) => {
+          node.import(child)
+        })
         return node
       }
 
